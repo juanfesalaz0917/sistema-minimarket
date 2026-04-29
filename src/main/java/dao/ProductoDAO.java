@@ -81,4 +81,28 @@ public class ProductoDAO {
         }
         return p; // Si no lo encontró, devolverá null
     }
+
+    public void eliminarProducto(int id) {
+        // Usamos el ID como nuestro objetivo preciso
+        String sql = "DELETE FROM producto WHERE id_producto = ?";
+
+        try (Connection con = DriverManager.getConnection(url, usuario, contrasena);
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            // Le decimos al mensajero a qué ID le toca
+            ps.setInt(1, id);
+
+            // Ejecutamos la orden de eliminación
+            int filasAfectadas = ps.executeUpdate();
+
+            if (filasAfectadas > 0) {
+                System.out.println("¡Producto con ID " + id + " eliminado para siempre!");
+            } else {
+                System.out.println("No se hizo nada. No existe un producto con el ID " + id + ".");
+            }
+
+        } catch (SQLException e) {
+            System.out.println("Error al eliminar: " + e.getMessage());
+        }
+    }
 }

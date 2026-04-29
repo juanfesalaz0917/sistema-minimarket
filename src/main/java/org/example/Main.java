@@ -4,35 +4,24 @@ import dao.ProductoDAO;
 import modelo.Producto;
 
 public class Main {
-    static void main(String[] args) {
+     static void main(String[] args) {
         ProductoDAO dao = new ProductoDAO();
 
-        System.out.println("--- INICIANDO SISTEMA ---");
-
-        // 1. Creamos el producto usando el constructor seguro que hicimos
-        // Fíjate que no le paso ID, solo Nombre, Código y Precio.
-        Producto nuevoProducto = new Producto("Papas Margarita", "770112233", 2500);
-
-        // 2. Lo guardamos en la base de datos
-        dao.guardarProducto(nuevoProducto);
-
-        // 3. Imprimimos el inventario para confirmar que Postgres le asignó un ID
-        System.out.println("\n--- INVENTARIO ACTUALIZADO ---");
-        for (Producto p : dao.listarProductos()) {
-            System.out.println(STR."ID: \{p.getIdProducto()} | Nombre: \{p.getNombre()} | Precio: $\{p.getPrecioVenta()}");
+        System.out.println("--- LISTA ANTES DE ELIMINAR ---");
+        for (modelo.Producto p : dao.listarProductos()) {
+            System.out.println("ID: " + p.getIdProducto() + " | Nombre: " + p.getNombre());
         }
 
-        int idABuscar = 1; // Cambia este número por uno que exista en tu DBeaver
-        System.out.println("Buscando producto con ID: " + idABuscar + "...");
+        // Cambia el número 1 por el ID del producto que quieres destruir
+        int idABorrar = 1;
+        System.out.println("\nIntentando eliminar el ID: " + idABorrar + "...");
 
-        Producto encontrado = dao.buscarPorId(idABuscar);
+        // Llamamos al método destructor
+        dao.eliminarProducto(idABorrar);
 
-        if (encontrado != null) {
-            System.out.println("¡Producto encontrado!");
-            System.out.println("Nombre: " + encontrado.getNombre());
-            System.out.println("Precio: $" + encontrado.getPrecioVenta());
-        } else {
-            System.out.println("Lo sentimos, no existe un producto con el ID " + idABuscar);
+        System.out.println("\n--- LISTA DESPUÉS DE ELIMINAR ---");
+        for (modelo.Producto p : dao.listarProductos()) {
+            System.out.println("ID: " + p.getIdProducto() + " | Nombre: " + p.getNombre());
         }
     }
 }
